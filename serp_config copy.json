@@ -1,0 +1,18 @@
+{
+  "google_cse": {
+    "enabled": true,
+    "api_key": "",
+    "cx": "",
+    "paid": false,
+    "daily_quota": 100
+  },
+  "serp_api": {
+    "enabled": false
+  },
+  "scraping": {
+    "enabled": false
+  },
+  "target_domain": "y",
+  "country": "uk",
+  "language": "en"
+}
