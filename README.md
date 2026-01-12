@@ -1,69 +1,105 @@
- ***Files***
-fetcher.py        # Main script
-credentials.txt   # Your API credentials (fill this!)
-keywords.xlsx     # Your keyword list (you create this)
-──serp_progress/    # Auto-created: stores progress
-└── progress_*.json -- To keep progress and continu working on the same file the next 24h (Rate refresh)
-serp_config.json        # Auto-created: your configuration
-serp_scraper.log        # Auto-created: log file
+# 🔍 Google SERP Position Tracker
 
+Track your website's Google Search rankings with extended position tracking (up to position 100).
 
- ***Install***
+---
+
+## 📁 Files
+
+| File | Description |
+|------|-------------|
+| `fetcher.py` | Main script |
+| `credentials.txt` | Your API credentials (fill this!) |
+| `keywords.xlsx` | Your keyword list (you create this) |
+| `serp_progress/` | Auto-created: stores progress |
+| `serp_config.json` | Auto-created: your configuration |
+| `serp_scraper.log` | Auto-created: log file |
+
+> **Note:** `serp_progress/` keeps your progress so you can continue the next day when API quota refreshes.
+
+---
+
+## 🔧 Installation
+
+**Required:**
 pip install pandas requests openpyxl
 
-Optional 
+**Optional (for stealth scraping):**
 pip install beautifulsoup4 fake-useragent cloudscraper
 
+---
 
-***Setup & Configurations***
+## 🔑 Google Custom Search API Setup
 
-Google Custom Search API Setup
-You need a Google API Key and Search Engine ID (cx).
+You need a **Google API Key** and **Search Engine ID (cx)**.
 
-Step 1: Get API Key
+### Step 1: Get API Key
 
-Go to Google Cloud Console
-Create a new project (or select existing)
-Enable "Custom Search API"
-Go to Credentials → Create Credentials → API Key
-Copy your API key
+1. Go to [Google Cloud Console](https://console.cloud.google.com/)
+2. Create a new project (or select existing)
+3. Enable **Custom Search API**
+4. Go to **Credentials** → **Create Credentials** → **API Key**
+5. Copy your API key
 
+### Step 2: Create Search Engine
 
-Step 2: Create Search Engine
+1. Go to [Programmable Search Engine](https://programmablesearchengine.google.com/)
+2. Click **Add** to create new search engine
+3. Under "Sites to search" enter `*` (searches entire web)
+4. Name it (e.g., "SERP Tracker")
+5. Click **Create**
+6. Copy the **Search Engine ID (cx)**
 
+### Step 3: Configure for UK Results
 
-Go to Programmable Search Engine
-Click "Add" to create new search engine
-Under "Sites to search" enter * (searches entire web)
-Name it (e.g., "SERP Tracker")
-Click "Create"
-Copy the Search Engine ID (cx)
+1. In your search engine settings
+2. Scroll to **Search features** → **Region**
+3. Select **United Kingdom** (or your target country)
+4. Toggle **Region-restricted results** to **ON**
 
+---
 
-Step 3: Configure for UK Results (Important!)
+## 📝 credentials.txt Format
+api_key=YOUR_GOOGLE_API_KEY_HERE
+cx=YOUR_SEARCH_ENGINE_ID_HERE
 
+⚠️ **Never share your real credentials!**
 
-In your search engine settings
-Scroll to "Search features" → "Region"
-Select "United Kingdom" (or your target country)
-Toggle "Region-restricted results" to ON
+---
 
+## 📊 Keywords File Format
 
-***credentials.txt Format***
+Create an Excel file (.xlsx) or CSV:
 
-Fill in your credentials:
-txt# Google Custom Search API Credentials
-api_key=AIzaSyD_YOUR_ACTUAL_API_KEY_HERE
-cx=a1b2c3d4e5f6g7h8i:YOUR_CX_ID
+| Keyword |
+|---------|
+| industrial hinges |
+| cabinet locks |
+| panel fasteners |
 
+---
 
-***Keywords File Format***
-
-Create an Excel file (.xlsx) or CSV with your keywords:
-
-
-***How to Run***
-
-CMD 
-Navigate to path cd path 
+## 🚀 How to Run
+cd path/to/folder
 python fetcher.py
+
+---
+
+## 📈 Output
+
+The script generates an Excel report with:
+
+- **Summary** - Overview stats
+- **Top 10 Competitors** - All top 10 results per keyword
+- **Your Site Positions** - Where your site ranks
+- **Competitor Analysis** - Domain frequency & avg position
+- **Not Ranking** - Keywords where you don't appear
+
+---
+
+## 💡 API Quota
+
+- **Free:** 100 queries/day
+- **Paid:** $5 per 1,000 queries
+
+Script saves progress automatically. Run again tomorrow to continue!
